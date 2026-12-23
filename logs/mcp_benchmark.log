@@ -1,0 +1,12 @@
+=== ENTERPRISE MCP AGENT HUB BENCHMARK ===
+Scenarios Executed : 7
+Avg Tool Latency   : 3.627 ms
+
+Per-Tool Results:
+  [4 tools            ] tools_list       lat=0.002ms
+  [OK                 ] sql_low_stock    lat=10.933ms
+  [BLOCKED            ] sql_block_drop   lat=1.698ms
+  [OK                 ] api_risk_v309    lat=2.311ms
+  [OK                 ] po_safe_draft    lat=3.812ms
+  [REPLAY             ] po_idempotent    lat=2.469ms
+  [pending_vp_approval] po_vp_gate       lat=4.164ms

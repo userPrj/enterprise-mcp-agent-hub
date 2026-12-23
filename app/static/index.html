@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnterpriseMCP — AI Agent Tool Hub (MCP · REST · SQL)</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --navy:#0f172a; --blue:#1d4ed8; --teal:#0f766e; --border:#d8e2ef; --muted:#475569; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:#1e293b; }
+    .wrap { max-width:980px; margin:24px auto; padding:0 16px 40px; }
+    header { background:var(--navy); color:#fff; border-radius:10px; padding:18px 22px; margin-bottom:18px; }
+    header h1 { margin:0 0 6px; font-size:20px; }
+    header p { margin:0; font-size:13px; color:#cbd5e1; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    select, textarea { padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; font-family:ui-monospace,monospace; }
+    select { min-width:240px; font-family:Inter,sans-serif; font-weight:600; }
+    textarea { width:100%; min-height:90px; margin-top:10px; }
+    button { border:none; border-radius:8px; padding:10px 14px; font-weight:600; cursor:pointer; font-size:13px; }
+    .btn-primary { background:var(--teal); color:#fff; }
+    .btn-dark { background:var(--navy); color:#fff; }
+    .chip { background:#e2e8f0; color:#1e293b; padding:6px 11px; border-radius:999px; font-size:12px; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; }
+    .b-ok { background:#ccfbf1; color:#0f766e; }
+    .b-err { background:#fee2e2; color:#991b1b; }
+    pre { background:var(--navy); color:#e2e8f0; padding:12px; border-radius:8px; overflow:auto; max-height:300px; font-size:12px; margin:10px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>EnterpriseMCP — AI Agent Integration Hub (MCP · APIs · SQL)</h1>
+      <p>Independent R&amp;D Demonstration (Synthetic Data) · JSON-RPC 2.0 Tool Server, Read-Only SQL Guard &amp; Idempotent ERP Writes · Message via Upwork to discuss this project.</p>
+    </header>
+
+    <div class="card">
+      <div class="row">
+        <select id="toolSelect">
+          <option value="query_erp_sql">query_erp_sql (Safe Read-Only SQL)</option>
+          <option value="check_vendor_risk_api">check_vendor_risk_api (Vendor REST API)</option>
+          <option value="create_po_draft">create_po_draft (Idempotent ERP Write)</option>
+          <option value="list_recent_po_audit">list_recent_po_audit (Audit Trail)</option>
+        </select>
+        <button class="btn-primary" onclick="invokeTool()">Execute MCP Tool</button>
+        <button class="btn-dark" onclick="listTools()">List Tool Schemas</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="chip" onclick="preset('query_erp_sql', {query:'SELECT sku, plant, on_hand, reorder_point, primary_vendor FROM inventory WHERE on_hand < reorder_point'})">SQL: Low-Stock Parts</button>
+        <button class="chip" onclick="preset('query_erp_sql', {query:'DROP TABLE vendors'})">SQL: Test Blocked DROP</button>
+        <button class="chip" onclick="preset('check_vendor_risk_api', {vendor_id:'V-309'})">API: Watchlist Vendor</button>
+        <button class="chip" onclick="preset('create_po_draft', {vendor_id:'V-101', sku:'CNC-SENSOR', qty:20, idempotency_key:'demo-po-20'})">ERP: Draft $6.4k PO</button>
+        <button class="chip" onclick="preset('create_po_draft', {vendor_id:'V-101', sku:'CNC-SENSOR', qty:50, idempotency_key:'demo-po-50'})">Gate: $16k Approval</button>
+      </div>
+      <textarea id="argsBox">{"query": "SELECT sku, plant, on_hand, reorder_point, primary_vendor FROM inventory WHERE on_hand < reorder_point"}</textarea>
+    </div>
+
+    <div id="outCard" class="card" style="display:none;">
+      <div class="row">
+        <span id="statusBadge" class="badge"></span>
+        <strong id="metaLine" style="font-size:13px;"></strong>
+      </div>
+      <pre id="rawJson"></pre>
+    </div>
+  </div>
+
+  <script>
+    function preset(tool, args){
+      document.getElementById('toolSelect').value = tool;
+      document.getElementById('argsBox').value = JSON.stringify(args, null, 2);
+      invokeTool();
+    }
+    async function invokeTool(){
+      const name = document.getElementById('toolSelect').value;
+      let args = {};
+      try { args = JSON.parse(document.getElementById('argsBox').value || '{}'); }
+      catch(e){ alert('Invalid JSON arguments'); return; }
+      const r = await fetch('/api/invoke', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name, arguments:args})});
+      const d = await r.json();
+      document.getElementById('outCard').style.display = 'block';
+      const isErr = d.error || (d.result && d.result.isError);
+      const b = document.getElementById('statusBadge');
+      b.textContent = isErr ? 'BLOCKED / ERROR' : 'OK';
+      b.className = 'badge ' + (isErr ? 'b-err' : 'b-ok');
+      document.getElementById('metaLine').textContent = `Tool: ${name} · Latency: ${(d.result && d.result.latency_ms) || 0}ms · JSON-RPC 2.0 (/mcp)`;
+      document.getElementById('rawJson').textContent = JSON.stringify(d, null, 2);
+    }
+    async function listTools(){
+      const r = await fetch('/mcp', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({jsonrpc:'2.0', id:1, method:'tools/list'})});
+      const d = await r.json();
+      document.getElementById('outCard').style.display = 'block';
+      const b = document.getElementById('statusBadge');
+      b.textContent = 'SCHEMAS';
+      b.className = 'badge b-ok';
+      document.getElementById('metaLine').textContent = `Exposed MCP Tools: ${(d.result.tools || []).length}`;
+      document.getElementById('rawJson').textContent = JSON.stringify(d, null, 2);
+    }
+    invokeTool();
+  </script>
+</body>
+</html>

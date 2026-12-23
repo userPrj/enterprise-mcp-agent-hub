@@ -1,0 +1,1 @@
+# Pure Python 3.11+ standard library core — zero external DLL dependencies on Windows.

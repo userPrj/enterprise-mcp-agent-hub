@@ -1,0 +1,11 @@
+test_mutating_sql_is_blocked (test_mcp_hub.TestEnterpriseMCPHub.test_mutating_sql_is_blocked) ... ok
+test_over_10k_po_requires_vp_approval (test_mcp_hub.TestEnterpriseMCPHub.test_over_10k_po_requires_vp_approval) ... ok
+test_po_draft_is_idempotent_and_prevents_double_creation (test_mcp_hub.TestEnterpriseMCPHub.test_po_draft_is_idempotent_and_prevents_double_creation) ... ok
+test_safe_select_sql_returns_low_stock_rows (test_mcp_hub.TestEnterpriseMCPHub.test_safe_select_sql_returns_low_stock_rows) ... ok
+test_tools_list_exposes_four_schemas (test_mcp_hub.TestEnterpriseMCPHub.test_tools_list_exposes_four_schemas) ... ok
+test_vendor_risk_api_flags_watchlist_vendor (test_mcp_hub.TestEnterpriseMCPHub.test_vendor_risk_api_flags_watchlist_vendor) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

@@ -1,0 +1,103 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V-101",
+      "name": "Apex Precision Components",
+      "tier": "Primary",
+      "on_time_pct": 98.0,
+      "soc2_status": "verified",
+      "watchlist": 0,
+      "region": "Pune, IN"
+    },
+    {
+      "vendor_id": "V-204",
+      "name": "Nordic Freight Logistics",
+      "tier": "Primary",
+      "on_time_pct": 94.2,
+      "soc2_status": "verified",
+      "watchlist": 0,
+      "region": "EU-IN Corridor"
+    },
+    {
+      "vendor_id": "V-309",
+      "name": "Quasar Cloud Security Ltd",
+      "tier": "Watchlist",
+      "on_time_pct": 91.5,
+      "soc2_status": "exception_open",
+      "watchlist": 1,
+      "region": "Dehradun, IN"
+    },
+    {
+      "vendor_id": "V-412",
+      "name": "Himalayan Industrial Supplies",
+      "tier": "Primary",
+      "on_time_pct": 96.8,
+      "soc2_status": "verified",
+      "watchlist": 0,
+      "region": "Uttarakhand, IN"
+    },
+    {
+      "vendor_id": "V-518",
+      "name": "Pacific Semiconductor Corp",
+      "tier": "Secondary",
+      "on_time_pct": 95.4,
+      "soc2_status": "verified",
+      "watchlist": 0,
+      "region": "APAC"
+    }
+  ],
+  "inventory": [
+    {
+      "sku": "CNC-SENSOR",
+      "plant": "PLANT-B",
+      "on_hand": 18,
+      "reorder_point": 40,
+      "unit_cost_usd": 320.0,
+      "primary_vendor": "V-101"
+    },
+    {
+      "sku": "MCU-WAFER",
+      "plant": "PLANT-B",
+      "on_hand": 22,
+      "reorder_point": 50,
+      "unit_cost_usd": 450.0,
+      "primary_vendor": "V-518"
+    },
+    {
+      "sku": "KILN-LINER",
+      "plant": "PLANT-A",
+      "on_hand": 65,
+      "reorder_point": 30,
+      "unit_cost_usd": 890.0,
+      "primary_vendor": "V-412"
+    },
+    {
+      "sku": "SEC-AGENT-LIC",
+      "plant": "PLANT-A",
+      "on_hand": 12,
+      "reorder_point": 10,
+      "unit_cost_usd": 1200.0,
+      "primary_vendor": "V-309"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_id": "PO-2026-401",
+      "vendor_id": "V-101",
+      "sku": "CNC-SENSOR",
+      "qty": 20,
+      "total_usd": 6400.0,
+      "status": "approved",
+      "idempotency_key": "seed-po-401"
+    },
+    {
+      "po_id": "PO-2026-402",
+      "vendor_id": "V-412",
+      "sku": "KILN-LINER",
+      "qty": 8,
+      "total_usd": 7120.0,
+      "status": "approved",
+      "idempotency_key": "seed-po-402"
+    }
+  ]
+}

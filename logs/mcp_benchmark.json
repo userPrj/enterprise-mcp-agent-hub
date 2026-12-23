@@ -1,0 +1,40 @@
+{
+  "avg_latency_ms": 3.627,
+  "results": [
+    {
+      "case": "tools_list",
+      "status": "4 tools",
+      "latency_ms": 0.002
+    },
+    {
+      "case": "sql_low_stock",
+      "status": "OK",
+      "latency_ms": 10.933
+    },
+    {
+      "case": "sql_block_drop",
+      "status": "BLOCKED",
+      "latency_ms": 1.698
+    },
+    {
+      "case": "api_risk_v309",
+      "status": "OK",
+      "latency_ms": 2.311
+    },
+    {
+      "case": "po_safe_draft",
+      "status": "OK",
+      "latency_ms": 3.812
+    },
+    {
+      "case": "po_idempotent",
+      "status": "REPLAY",
+      "latency_ms": 2.469
+    },
+    {
+      "case": "po_vp_gate",
+      "status": "pending_vp_approval",
+      "latency_ms": 4.164
+    }
+  ]
+}
